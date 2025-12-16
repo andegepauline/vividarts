@@ -9,7 +9,7 @@ app = Flask(__name__)
 
 # AWS S3 configuration
 S3_BUCKET = 'your-s3-bucket-name'
-S3_REGION = 'your-region'  # e.g., 'us-east-1'
+S3_REGION = 'us-east-1'
 AWS_ACCESS_KEY = 'your-access-key'
 AWS_SECRET_KEY = 'your-secret-key'
 
@@ -26,9 +26,9 @@ def allowed_file(filename):
 
 
 def process_image(file_stream):
-    # Simple example: resize image
+    #resize image
     img = Image.open(file_stream)
-    img = img.resize((800, 800))  # resize to 800x800
+    img = img.resize((800, 800))
     output = io.BytesIO()
     img.save(output, format=img.format)
     output.seek(0)
